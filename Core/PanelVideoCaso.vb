@@ -129,9 +129,10 @@ Friend Class PanelVideoCaso
         End Set
     End Property
 
-    Friend Shared Function CalcularAlto(ancho As Integer) As Integer
+    Friend Shared Function CalcularAlto(ancho As Integer, Optional escala As Double = 1.0R) As Integer
         Dim altoVideo As Integer = CInt(ancho * 9.0R / 16.0R)
-        altoVideo = Math.Min(Math.Max(altoVideo, 180), 380)
+        altoVideo = Math.Min(Math.Max(altoVideo, CInt(Math.Round(200 * escala))),
+                             CInt(Math.Round(620 * escala)))
         Return altoVideo + 48
     End Function
 

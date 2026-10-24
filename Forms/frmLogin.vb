@@ -46,9 +46,11 @@ Public Class frmLogin
         AddHandler _animEntrada.Frame, AddressOf AlFrameEntrada
         AddHandler Me.VisibleChanged, AddressOf frmLogin_VisibleChanged
         AddHandler Me.Resize, AddressOf ReposicionarAcento
+        AddHandler Me.Resize, AddressOf AjustarProporciones
 
         lblError.ForeColor = _colorError
         ReposicionarAcento(Me, EventArgs.Empty)
+        AjustarProporciones(Me, EventArgs.Empty)
 
         TransicionFormulario.Aplicar(Me, 260, animarCierre:=True)
     End Sub
@@ -165,6 +167,18 @@ Public Class frmLogin
         Dim ancho As Integer = _pnlAcento.Width
         _pnlAcento.Left = CInt((pnlFormulario.ClientSize.Width - ancho) / 2)
         _pnlAcento.Top = Math.Max(0, lblTitulo.Bottom - 8)
+    End Sub
+
+    Private Sub AjustarProporciones(sender As Object, e As EventArgs)
+        If Diseno.EnDiseno OrElse pnlLogin Is Nothing Then Return
+
+        Dim escala As Double = Math.Max(1.0R, DeviceDpi / 96.0R)
+        Dim minimo As Integer = CInt(Math.Round(354 * escala))
+        Dim maximo As Integer = CInt(Math.Round(520 * escala))
+        Dim objetivo As Integer = CInt(ClientSize.Width * 0.36R)
+        Dim ancho As Integer = Math.Min(maximo, Math.Max(minimo, objetivo))
+
+        If pnlLogin.Width <> ancho Then pnlLogin.Width = ancho
     End Sub
 
     Private Sub btnIngresar_Click(sender As Object, e As EventArgs) Handles btnIngresar.Click

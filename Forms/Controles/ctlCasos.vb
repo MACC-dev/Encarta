@@ -40,6 +40,9 @@ Public Class ctlCasos
     Private ReadOnly _temporizadorMapa As New Timer() With {.Interval = 160}
     Private _faseMapa As Double
 
+    Private Const AnchoMaximoDetalleBase As Integer = 1040
+    Private Const MargenDetalleBase As Integer = 24
+
     Private _indiceHover As Integer = -1
     Private _indiceHoverAnterior As Integer = -1
     Private _progresoHover As Double = 1.0
@@ -143,6 +146,23 @@ Public Class ctlCasos
         UbicarBotonArriba()
 
         AddHandler _temporizadorMapa.Tick, AddressOf AlTicMapa
+        AddHandler Me.Resize, AddressOf AjustarLista
+        AjustarLista(Me, EventArgs.Empty)
+    End Sub
+
+    Private Sub AjustarLista(sender As Object, e As EventArgs)
+        If Diseno.EnDiseno OrElse splCasos Is Nothing Then Return
+
+        Dim escala As Double = EscalaDpi()
+        Dim minimo As Integer = CInt(Math.Round(300 * escala))
+        Dim maximo As Integer = CInt(Math.Round(360 * escala))
+        Dim objetivo As Integer = CInt(ClientSize.Width * 0.18R)
+        Dim ancho As Integer = Math.Min(maximo, Math.Max(minimo, objetivo))
+
+        If splCasos.SplitterDistance <> ancho Then
+            splCasos.SplitterDistance = ancho
+        End If
+        AjustarMargenDetalle()
     End Sub
 
     Private Sub AlTicMapa(sender As Object, e As EventArgs)
@@ -661,15 +681,36 @@ Public Class ctlCasos
         End If
     End Sub
 
+    Private Function EscalaDpi() As Double
+        Return Math.Max(1.0R, DeviceDpi / 96.0R)
+    End Function
+
+    Private Sub AjustarMargenDetalle()
+        If Diseno.EnDiseno OrElse pnlScroll Is Nothing Then Return
+
+        Dim escala As Double = EscalaDpi()
+        Dim margenBase As Integer = CInt(Math.Round(MargenDetalleBase * escala))
+        Dim anchoMaximo As Integer = CInt(Math.Round(AnchoMaximoDetalleBase * escala))
+        Dim disponible As Integer = Math.Max(1, pnlScroll.ClientSize.Width - pnlScroll.AnchoBarraReservado)
+        Dim margen As Integer = Math.Max(margenBase, (disponible - anchoMaximo) \ 2)
+        Dim actual As Padding = pnlScroll.Padding
+
+        If actual.Left <> margen OrElse actual.Right <> margen Then
+            pnlScroll.Padding = New Padding(margen, actual.Top, margen, actual.Bottom)
+        End If
+    End Sub
+
     Private Function CalcularAncho() As Integer
         Dim disponible As Integer = pnlScroll.ClientSize.Width - pnlScroll.Padding.Horizontal -
                                     pnlScroll.AnchoBarraReservado
-        Return Math.Max(disponible, 280)
+        Dim anchoMaximo As Integer = CInt(Math.Round(AnchoMaximoDetalleBase * EscalaDpi()))
+        Return Math.Max(Math.Min(disponible, anchoMaximo), 280)
     End Function
 
     Private Sub RenderizarCaso(preservarScroll As Boolean, animar As Boolean)
         If _casoActual Is Nothing Then Return
 
+        AjustarMargenDetalle()
         Dim ancho As Integer = CalcularAncho()
         If ancho <= 0 Then Return
 
@@ -747,8 +788,10 @@ Public Class ctlCasos
             caso.Imagen = UtilidadesImagen.CrearPlaceholder(caso.Titulo, 1200, 675)
         End If
 
+        Dim escala As Double = EscalaDpi()
         Dim altoImagen As Integer = CInt(ancho * 9.0R / 16.0R)
-        altoImagen = Math.Min(Math.Max(altoImagen, 180), 380)
+        altoImagen = Math.Min(Math.Max(altoImagen, CInt(Math.Round(220 * escala))),
+                              CInt(Math.Round(620 * escala)))
 
         Dim pic As New PictureBoxReveal()
         pic.Image = caso.Imagen
@@ -1113,7 +1156,7 @@ Public Class ctlCasos
             panel.UrlBusqueda = DatosVideos.UrlBusqueda(caso.Titulo)
         End If
         panel.Disponible = disponible
-        panel.Size = New Size(ancho, PanelVideoCaso.CalcularAlto(ancho))
+        panel.Size = New Size(ancho, PanelVideoCaso.CalcularAlto(ancho, EscalaDpi()))
         panel.Location = New Point(pnlScroll.Padding.Left, pnlScroll.Padding.Top + y)
         AddHandler panel.ReproducirSolicitado, Sub() AbrirVideo(caso)
         AddHandler panel.BuscarSolicitado, Sub() AbrirBusquedaVideo(caso)
@@ -1308,8 +1351,9 @@ Public Class ctlCasos
 
         Dim dueno As Form = Me.FindForm()
         Using frm As New frmImagen(caso.Imagen, caso.Titulo, caso.CreditoImagen)
+            If dueno IsNot Nothing Then frm.Owner = dueno
+            frm.AjustarAlDueno()
             If dueno IsNot Nothing Then
-                frm.Owner = dueno
                 frm.ShowDialog(dueno)
             Else
                 frm.ShowDialog()
@@ -1325,8 +1369,9 @@ Public Class ctlCasos
         AudioEncarta.PausarMusicaParaVideo()
         Try
             Using frm As New frmVideo(caso.Video, caso.Titulo)
+                If dueno IsNot Nothing Then frm.Owner = dueno
+                frm.AjustarTamanoInicial()
                 If dueno IsNot Nothing Then
-                    frm.Owner = dueno
                     frm.ShowDialog(dueno)
                 Else
                     frm.ShowDialog()
@@ -1435,6 +1480,7 @@ Public Class ctlCasos
     ' Al cambiar el ancho (ventana o splitter) se reconstruye el detalle con
     ' el nuevo ancho para que ningun texto quede cortado.
     Private Sub pnlScroll_ClientSizeChanged(sender As Object, e As EventArgs) Handles pnlScroll.ClientSizeChanged
+        AjustarMargenDetalle()
         UbicarMiniCabecera()
         UbicarNavegacion()
         UbicarBotonArriba()

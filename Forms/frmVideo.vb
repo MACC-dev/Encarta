@@ -235,7 +235,7 @@ Public Class frmVideo
     End Function
 
     Private Sub AlTeclear(sender As Object, e As KeyEventArgs)
-        If e.KeyCode = Keys.Escape Then
+        If e.KeyCode = Keys.Escape AndAlso Not _pantallaCompleta Then
             e.Handled = True
             Close()
         End If
@@ -244,8 +244,31 @@ Public Class frmVideo
     Private Async Sub AlMostrar(sender As Object, e As EventArgs)
         If _iniciado Then Return
         _iniciado = True
+        AjustarTamanoInicial()
         InstalarFiltroTeclado()
         Await InicializarWebViewAsync()
+    End Sub
+
+    Friend Sub AjustarTamanoInicial()
+        If Diseno.EnDiseno Then Return
+
+        Dim area As Rectangle
+        If Owner IsNot Nothing Then
+            area = Owner.RectangleToScreen(Owner.ClientRectangle)
+        Else
+            area = Screen.FromControl(Me).WorkingArea
+        End If
+
+        Dim escala As Double = Math.Max(1.0R, DeviceDpi / 96.0R)
+        Dim ancho As Integer = Math.Min(CInt(Math.Round(1500 * escala)),
+                                        Math.Max(CInt(Math.Round(900 * escala)),
+                                                 CInt(area.Width * 0.84R)))
+        Dim altoDeseado As Integer = CInt(ancho * 9.0R / 16.0R) + CInt(Math.Round(64 * escala))
+        Dim alto As Integer = Math.Min(CInt(Math.Round(950 * escala)),
+                                       Math.Max(CInt(Math.Round(600 * escala)), altoDeseado))
+
+        ClientSize = New Size(Math.Max(640, ancho), Math.Max(480, alto))
+        ReubicarControles(Me, EventArgs.Empty)
     End Sub
 
     Private Sub InstalarFiltroTeclado()
@@ -320,6 +343,9 @@ Public Class frmVideo
             AddHandler _web.CoreWebView2.ContainsFullScreenElementChanged,
                 Sub(sender As Object, e As Object)
                     _pantallaCompleta = _web.CoreWebView2.ContainsFullScreenElement
+                    _pnlPie.Visible = Not _pantallaCompleta
+                    _btnCerrar.Visible = Not _pantallaCompleta
+                    _btnYouTube.Visible = Not _pantallaCompleta
                 End Sub
 
             ' YouTube exige un Referer real. NavigateToString deja el origen en

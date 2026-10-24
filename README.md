@@ -40,6 +40,9 @@ Los fondos del login y del menú son estáticos después de la entrada para mant
 consumo de CPU en reposo cerca de cero; el destello de entrada y las microinteracciones
 siguen activos.
 
+La ficha usa un ancho máximo de lectura centrado, imágenes 16:9 y tamaños escalados por
+DPI. Login, menú, lightbox y reproductor se adaptan al maximizar y restaurar la ventana.
+
 ## Diseñador y ejecución
 
 Las vistas principales (`frmLogin`, `frmMenu`, `frmNacionales`, `frmInternacionales`,

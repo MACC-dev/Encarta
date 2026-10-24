@@ -123,9 +123,9 @@ Partial Class ctlCasos
         'ctlAudio
         '
         Me.ctlAudio.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ctlAudio.Location = New System.Drawing.Point(850, 13)
+        Me.ctlAudio.Location = New System.Drawing.Point(840, 13)
         Me.ctlAudio.Name = "ctlAudio"
-        Me.ctlAudio.Size = New System.Drawing.Size(34, 30)
+        Me.ctlAudio.Size = New System.Drawing.Size(44, 30)
         Me.ctlAudio.TabIndex = 2
         '
         'lblCabecera

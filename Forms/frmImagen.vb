@@ -32,6 +32,33 @@ Public Class frmImagen
         End If
     End Sub
 
+    Protected Overrides Sub OnShown(e As EventArgs)
+        MyBase.OnShown(e)
+        AjustarAlDueno()
+    End Sub
+
+    Friend Sub AjustarAlDueno()
+        If Diseno.EnDiseno Then Return
+
+        Dim area As Rectangle
+        If Owner IsNot Nothing Then
+            area = Owner.RectangleToScreen(Owner.ClientRectangle)
+        Else
+            area = Screen.FromControl(Me).WorkingArea
+        End If
+
+        Dim escala As Double = Math.Max(1.0R, DeviceDpi / 96.0R)
+        Dim ancho As Integer = Math.Min(CInt(Math.Round(1500 * escala)),
+                                        Math.Max(CInt(Math.Round(800 * escala)),
+                                                 CInt(area.Width * 0.88R)))
+        Dim alto As Integer = Math.Min(CInt(Math.Round(950 * escala)),
+                                       Math.Max(CInt(Math.Round(600 * escala)),
+                                                CInt(area.Height * 0.88R)))
+
+        ClientSize = New Size(Math.Max(640, ancho), Math.Max(480, alto))
+        ReubicarControles(Me, EventArgs.Empty)
+    End Sub
+
     Private Sub ReubicarControles(sender As Object, e As EventArgs)
         _btnCerrar.Left = Math.Max(8, ClientSize.Width - _btnCerrar.Width - 18)
         ctlAudio.Left = Math.Max(8, _btnCerrar.Left - ctlAudio.Width - 10)

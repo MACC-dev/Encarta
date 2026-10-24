@@ -31,9 +31,11 @@ Public Class frmMenu
         AddHandler _animOpacidad.Frame, AddressOf AlFrameOpacidad
         AddHandler _animOpacidad.Finalizado, AddressOf AlFinOpacidad
         AddHandler Me.Resize, AddressOf CentrarCabecera
+        AddHandler Me.Resize, AddressOf AjustarProporciones
         AddHandler Me.VisibleChanged, AddressOf frmMenu_VisibleChanged
 
         ' Centra la cabecera de inmediato (el tamaño no cambia al mostrar -> no dispara Resize)
+        AjustarProporciones(Me, EventArgs.Empty)
         CentrarCabecera(Me, EventArgs.Empty)
         _topTituloFinal = lblTitulo.Top
         _topSubtituloFinal = lblSubtitulo.Top
@@ -89,6 +91,21 @@ Public Class frmMenu
 
     ' Centra horizontalmente el titulo y el subtitulo en la ventana
     ' para que ambos queden alineados sobre el mismo eje central.
+    Private Sub AjustarProporciones(sender As Object, e As EventArgs)
+        If Diseno.EnDiseno OrElse tblOpciones Is Nothing OrElse tblOpciones.ColumnStyles.Count = 0 Then Return
+
+        Dim escala As Double = Math.Max(1.0R, DeviceDpi / 96.0R)
+        Dim minimo As Integer = CInt(Math.Round(500 * escala))
+        Dim maximo As Integer = CInt(Math.Round(620 * escala))
+        Dim objetivo As Integer = CInt(ClientSize.Width * 0.42R)
+        Dim ancho As Integer = Math.Min(maximo, Math.Max(minimo, objetivo))
+
+        If CInt(tblOpciones.ColumnStyles(0).Width) <> ancho Then
+            tblOpciones.ColumnStyles(0).Width = ancho
+            tblOpciones.PerformLayout()
+        End If
+    End Sub
+
     Private Sub CentrarCabecera(sender As Object, e As EventArgs)
         lblTitulo.Left = CInt((Me.ClientSize.Width - lblTitulo.Width) / 2)
         lblSubtitulo.Left = CInt((Me.ClientSize.Width - lblSubtitulo.Width) / 2)
