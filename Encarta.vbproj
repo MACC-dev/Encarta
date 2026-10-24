@@ -10,6 +10,10 @@
     <OptionStrict>On</OptionStrict>
     <OptionExplicit>On</OptionExplicit>
     <OptionInfer>On</OptionInfer>
+    <ApplicationIcon>Resources\brand\encarta.ico</ApplicationIcon>
+    <!-- WebView2 incluye un ensamblado WPF que referencia WindowsBase 5.0;
+         no se usa en esta aplicación WinForms y provoca un conflicto de versión. -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,7 +27,16 @@
     <EmbeddedResource Include="Resources\*.jpg" />
     <EmbeddedResource Include="Resources\*.jpeg" />
     <EmbeddedResource Include="Resources\Casos\*.jpg" />
+    <EmbeddedResource Include="Resources\brand\*.png" />
+    <EmbeddedResource Include="Resources\audio\*.mp3" />
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3485.44" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+
 
   <ItemGroup>
     <Compile Update="My Project\Application.Designer.vb">
@@ -58,6 +71,9 @@
     </Compile>
     <Compile Update="Forms\Controles\ctlCasos.vb">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Forms\frmImagen.vb">
+      <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
 

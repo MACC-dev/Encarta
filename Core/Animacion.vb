@@ -4,6 +4,10 @@ Imports System.Windows.Forms
 
 Friend Module Easing
 
+    Friend Function Lineal(t As Double) As Double
+        Return t
+    End Function
+
     Friend Function SalidaCubica(t As Double) As Double
         Dim invertido As Double = 1.0 - t
         Return 1.0 - invertido * invertido * invertido
@@ -12,6 +16,19 @@ Friend Module Easing
     Friend Function EntradaSalidaCubica(t As Double) As Double
         If t < 0.5 Then Return 4.0 * t * t * t
         Return 1.0 - Math.Pow(-2.0 * t + 2.0, 3.0) / 2.0
+    End Function
+
+    Friend Function SalidaQuinta(t As Double) As Double
+        Dim invertido As Double = 1.0 - t
+        Return 1.0 - invertido * invertido * invertido * invertido * invertido
+    End Function
+
+    ' Rebote muy sutil: supera levemente el 1.0 y vuelve. Se usa con moderación.
+    Friend Function SalidaBack(t As Double) As Double
+        Const c1 As Double = 1.20158
+        Const c3 As Double = c1 + 1.0
+        Dim x As Double = t - 1.0
+        Return 1.0 + c3 * x * x * x + c1 * x * x
     End Function
 
 End Module
@@ -44,62 +61,78 @@ End Module
 Friend Class Animador
     Implements IDisposable
 
-    Private ReadOnly _temporizador As New Timer()
     Private ReadOnly _reloj As New Stopwatch()
     Private _duracion As Integer = 1
     Private _retardo As Integer
+    Private _easing As Func(Of Double, Double)
+    Private _activo As Boolean
     Private _disposed As Boolean
 
     Public Event Frame(progreso As Double)
     Public Event Finalizado()
 
     Public Sub New()
-        _temporizador.Interval = 15
-        AddHandler _temporizador.Tick, AddressOf AlTic
+        _easing = AddressOf Easing.SalidaCubica
     End Sub
 
     Public ReadOnly Property Activo As Boolean
         Get
-            Return _temporizador.Enabled
+            Return _activo
         End Get
     End Property
 
-    Public Sub Iniciar(duracion As Integer, Optional retardo As Integer = 0)
+    Public Sub Iniciar(duracion As Integer, Optional retardo As Integer = 0,
+                       Optional curva As Func(Of Double, Double) = Nothing)
         If _disposed Then Return
+
         _duracion = Math.Max(duracion, 1)
         _retardo = Math.Max(retardo, 0)
-        _temporizador.Stop()
+        If curva Is Nothing Then
+            _easing = AddressOf Easing.SalidaCubica
+        Else
+            _easing = curva
+        End If
+
         _reloj.Restart()
-        _temporizador.Start()
+        _activo = True
+        RelojAnimacion.Registrar(Me)
     End Sub
 
-    Public Sub Detener()
-        _temporizador.Stop()
-        _reloj.Stop()
-    End Sub
+    Friend Sub Tick()
+        If _disposed OrElse Not _activo Then Return
 
-    Private Sub AlTic(sender As Object, e As EventArgs)
         Dim transcurrido As Long = _reloj.ElapsedMilliseconds
         If transcurrido < _retardo Then Return
 
         Dim t As Double = CDbl(transcurrido - _retardo) / Math.Max(_duracion, 1)
         If Double.IsNaN(t) OrElse Double.IsInfinity(t) Then t = 1.0
+
         If t >= 1.0 Then
-            _temporizador.Stop()
+            _activo = False
             _reloj.Stop()
+            RelojAnimacion.Desregistrar(Me)
             RaiseEvent Frame(1.0)
             RaiseEvent Finalizado()
         Else
-            RaiseEvent Frame(Easing.SalidaCubica(t))
+            Dim valor As Double = _easing(t)
+            If Double.IsNaN(valor) OrElse Double.IsInfinity(valor) Then valor = t
+            RaiseEvent Frame(valor)
         End If
+    End Sub
+
+    Public Sub Detener()
+        _reloj.Stop()
+        If Not _activo Then Return
+        _activo = False
+        RelojAnimacion.Desregistrar(Me)
     End Sub
 
     Public Sub Dispose() Implements IDisposable.Dispose
         If _disposed Then Return
         _disposed = True
-        _temporizador.Stop()
-        RemoveHandler _temporizador.Tick, AddressOf AlTic
-        _temporizador.Dispose()
+        _activo = False
+        _reloj.Stop()
+        RelojAnimacion.Desregistrar(Me)
     End Sub
 
 End Class

@@ -1,3 +1,10 @@
+Public Enum EstadoCaso
+    Abierto
+    SinResolver
+    Archivado
+    Condena
+End Enum
+
 Public Class CasoEnciclopedia
     Public Property Titulo As String
     Public Property Quien As String
@@ -11,6 +18,8 @@ Public Class CasoEnciclopedia
     Public Property Imagen As Image
     Public Property CreditoImagen As String
     Public Property ImagenAlias As String
+    Public Property Video As VideoExpediente
+    Public Property Estado As EstadoCaso = EstadoCaso.SinResolver
 
     Public Sub New()
         LineaTiempo = New List(Of EventoLineaTiempo)()

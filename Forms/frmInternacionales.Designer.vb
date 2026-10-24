@@ -22,7 +22,17 @@ Partial Class frmInternacionales
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Me.ctlCasos1 = New ctlCasos()
         Me.SuspendLayout()
+        '
+        'ctlCasos1
+        '
+        Me.ctlCasos1.CategoriaDiseno = "INTERNACIONAL"
+        Me.ctlCasos1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ctlCasos1.Location = New System.Drawing.Point(0, 0)
+        Me.ctlCasos1.Name = "ctlCasos1"
+        Me.ctlCasos1.Size = New System.Drawing.Size(1024, 700)
+        Me.ctlCasos1.TabIndex = 0
         '
         'frmInternacionales
         '
@@ -30,6 +40,7 @@ Partial Class frmInternacionales
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(28, Byte), CType(28, Byte), CType(33, Byte))
         Me.ClientSize = New System.Drawing.Size(1024, 700)
+        Me.Controls.Add(Me.ctlCasos1)
         Me.MinimumSize = New System.Drawing.Size(860, 560)
         Me.Name = "frmInternacionales"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
@@ -37,5 +48,7 @@ Partial Class frmInternacionales
         Me.ResumeLayout(False)
 
     End Sub
+
+    Friend WithEvents ctlCasos1 As ctlCasos
 
 End Class

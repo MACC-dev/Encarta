@@ -21,4 +21,13 @@ Friend Module Tema
     Friend ReadOnly VinotintoActivo As Color = Color.FromArgb(193, 0, 40)
     Friend ReadOnly ErrorColor As Color = Color.FromArgb(193, 0, 40)
 
+    ' Variantes con alfa derivadas de la misma paleta. Se usan para brillos,
+    ' sombras y velos sin introducir colores nuevos.
+    Friend ReadOnly VinotintoTenue As Color = Color.FromArgb(40, 155, 0, 32)
+    Friend ReadOnly VinotintoGlow As Color = Color.FromArgb(80, 193, 0, 40)
+    Friend ReadOnly Sombra As Color = Color.FromArgb(120, 0, 0, 0)
+    Friend ReadOnly Velo As Color = Color.FromArgb(110, 0, 0, 0)
+    Friend ReadOnly BlancoTenue As Color = Color.FromArgb(28, 255, 255, 255)
+    Friend ReadOnly FondoCampo As Color = Color.FromArgb(12, 12, 15)
+
 End Module

@@ -1,4 +1,4 @@
-<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class frmMenu
     Inherits System.Windows.Forms.Form
 
@@ -25,13 +25,18 @@ Partial Class frmMenu
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmMenu))
         lblTitulo = New Label()
         lblSubtitulo = New Label()
-        btnNacionales = New Button()
-        btnInternacionales = New Button()
-        btnSalir = New Button()
+        btnNacionales = New BotonAnimado()
+        btnInternacionales = New BotonAnimado()
+        btnSalir = New BotonAnimado()
         tblCentro = New TableLayoutPanel()
         tblOpciones = New TableLayoutPanel()
+        ctlAudio = New ControlAudio()
+        _fondo = New PanelFondoAnimado()
+        _pnlAcento = New Panel()
+        _lblFooter = New Label()
         tblCentro.SuspendLayout()
         tblOpciones.SuspendLayout()
+        _fondo.SuspendLayout()
         SuspendLayout()
         ' 
         ' lblTitulo
@@ -71,8 +76,10 @@ Partial Class frmMenu
         btnNacionales.FlatStyle = FlatStyle.Flat
         btnNacionales.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnNacionales.ForeColor = Color.White
+        btnNacionales.Icono = IconoLinea.Carpeta
         btnNacionales.Location = New Point(0, 0)
         btnNacionales.Margin = New Padding(0, 0, 0, 12)
+        btnNacionales.MostrarChevron = True
         btnNacionales.Name = "btnNacionales"
         btnNacionales.Size = New Size(500, 56)
         btnNacionales.TabIndex = 0
@@ -90,8 +97,10 @@ Partial Class frmMenu
         btnInternacionales.FlatStyle = FlatStyle.Flat
         btnInternacionales.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnInternacionales.ForeColor = Color.White
+        btnInternacionales.Icono = IconoLinea.Globo
         btnInternacionales.Location = New Point(0, 68)
         btnInternacionales.Margin = New Padding(0, 0, 0, 12)
+        btnInternacionales.MostrarChevron = True
         btnInternacionales.Name = "btnInternacionales"
         btnInternacionales.Size = New Size(500, 56)
         btnInternacionales.TabIndex = 1
@@ -109,8 +118,10 @@ Partial Class frmMenu
         btnSalir.FlatStyle = FlatStyle.Flat
         btnSalir.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnSalir.ForeColor = Color.FromArgb(CByte(237), CByte(237), CByte(240))
+        btnSalir.Icono = IconoLinea.Apagado
         btnSalir.Location = New Point(0, 136)
         btnSalir.Margin = New Padding(0)
+        btnSalir.MostrarChevron = True
         btnSalir.Name = "btnSalir"
         btnSalir.Size = New Size(500, 56)
         btnSalir.TabIndex = 2
@@ -154,17 +165,72 @@ Partial Class frmMenu
         tblOpciones.Size = New Size(500, 192)
         tblOpciones.TabIndex = 0
         ' 
+        ' ctlAudio
+        ' 
+        ctlAudio.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        ctlAudio.Location = New Point(740, 16)
+        ctlAudio.Name = "ctlAudio"
+        ctlAudio.Size = New Size(44, 30)
+        ctlAudio.TabIndex = 5
+        ' 
+        ' _pnlAcento
+        ' 
+        _pnlAcento.BackColor = Color.FromArgb(CByte(193), CByte(0), CByte(40))
+        _pnlAcento.Location = New Point(360, 112)
+        _pnlAcento.Name = "_pnlAcento"
+        _pnlAcento.Size = New Size(80, 3)
+        _pnlAcento.TabIndex = 3
+        ' 
+        ' _lblFooter
+        ' 
+        _lblFooter.AutoSize = True
+        _lblFooter.BackColor = Color.Transparent
+        _lblFooter.Font = New Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        _lblFooter.ForeColor = Color.FromArgb(CByte(140), CByte(130), CByte(130))
+        _lblFooter.Location = New Point(295, 462)
+        _lblFooter.Name = "_lblFooter"
+        _lblFooter.Size = New Size(210, 15)
+        _lblFooter.TabIndex = 4
+        _lblFooter.Text = "ARCHIVO ENCARTA   ·   22 EXPEDIENTES"
+        ' 
+        ' _fondo
+        ' 
+        _fondo.BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), Image)
+        _fondo.BackgroundImageLayout = ImageLayout.Stretch
+        _fondo.Dock = DockStyle.Fill
+        _fondo.Location = New Point(0, 0)
+        _fondo.Name = "_fondo"
+        _fondo.OpacidadVelo = 155
+        _fondo.AnimarFondo = False
+        _fondo.AnimarAmbiente = True
+        _fondo.TamanoLogo = 30
+        _fondo.PosicionLogo = ContentAlignment.TopLeft
+        _fondo.Size = New Size(800, 500)
+        _fondo.TabIndex = 0
+        btnNacionales.Configurar(Tema.Vinotinto, Tema.VinotintoHover, Tema.VinotintoActivo)
+        btnInternacionales.Configurar(Tema.Vinotinto, Tema.VinotintoHover, Tema.VinotintoActivo)
+        btnSalir.Configurar(Tema.Borde, Tema.VinotintoHover, Tema.Vinotinto)
+
+        _fondo.Controls.Add(tblCentro)
+        _fondo.Controls.Add(lblTitulo)
+        _fondo.Controls.Add(lblSubtitulo)
+        _fondo.Controls.Add(_pnlAcento)
+        _fondo.Controls.Add(_lblFooter)
+        _fondo.Controls.Add(ctlAudio)
+        _pnlAcento.BringToFront()
+        lblSubtitulo.BringToFront()
+        lblTitulo.BringToFront()
+        _lblFooter.BringToFront()
+        ctlAudio.BringToFront()
+        ' 
         ' frmMenu
         ' 
         AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.FromArgb(CByte(11), CByte(11), CByte(13))
-        BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), Image)
-        BackgroundImageLayout = ImageLayout.Stretch
         ClientSize = New Size(800, 500)
-        Controls.Add(lblTitulo)
-        Controls.Add(lblSubtitulo)
-        Controls.Add(tblCentro)
+        KeyPreview = True
+        Controls.Add(_fondo)
         MinimumSize = New Size(640, 480)
         Name = "frmMenu"
         StartPosition = FormStartPosition.CenterScreen
@@ -172,6 +238,7 @@ Partial Class frmMenu
         tblCentro.ResumeLayout(False)
         tblCentro.PerformLayout()
         tblOpciones.ResumeLayout(False)
+        _fondo.ResumeLayout(False)
         ResumeLayout(False)
         PerformLayout()
 
@@ -181,8 +248,13 @@ Partial Class frmMenu
     Friend WithEvents lblSubtitulo As System.Windows.Forms.Label
     Friend WithEvents tblCentro As System.Windows.Forms.TableLayoutPanel
     Friend WithEvents tblOpciones As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnNacionales As System.Windows.Forms.Button
-    Friend WithEvents btnInternacionales As System.Windows.Forms.Button
-    Friend WithEvents btnSalir As System.Windows.Forms.Button
+    Friend WithEvents btnNacionales As BotonAnimado
+    Friend WithEvents btnInternacionales As BotonAnimado
+    Friend WithEvents btnSalir As BotonAnimado
+    Friend WithEvents ctlAudio As ControlAudio
+    Friend WithEvents _fondo As PanelFondoAnimado
+    Friend WithEvents _pnlAcento As System.Windows.Forms.Panel
+    Friend WithEvents _lblFooter As System.Windows.Forms.Label
 
 End Class
+

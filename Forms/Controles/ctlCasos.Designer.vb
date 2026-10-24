@@ -24,9 +24,10 @@ Partial Class ctlCasos
     Private Sub InitializeComponent()
         Me.splCasos = New System.Windows.Forms.SplitContainer()
         Me.lstCasos = New System.Windows.Forms.ListBox()
-        Me.pnlScroll = New PanelDobleBuffer()
+        Me.pnlScroll = New PanelScrollAnimado()
         Me.pnlCabecera = New PanelDobleBuffer()
-        Me.btnVolver = New System.Windows.Forms.Button()
+        Me.btnVolver = New BotonAnimado()
+        Me.ctlAudio = New ControlAudio()
         Me.lblCabecera = New System.Windows.Forms.Label()
         CType(Me.splCasos, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.splCasos.Panel1.SuspendLayout()
@@ -79,7 +80,7 @@ Partial Class ctlCasos
         '
         'pnlScroll
         '
-        Me.pnlScroll.AutoScroll = True
+        Me.pnlScroll.AutoScroll = False
         Me.pnlScroll.BackColor = System.Drawing.Color.FromArgb(CType(20, Byte), CType(20, Byte), CType(24, Byte))
         Me.pnlScroll.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlScroll.Location = New System.Drawing.Point(0, 0)
@@ -93,6 +94,7 @@ Partial Class ctlCasos
         '
         Me.pnlCabecera.BackColor = System.Drawing.Color.FromArgb(CType(110, Byte), CType(0, Byte), CType(21, Byte))
         Me.pnlCabecera.Controls.Add(Me.btnVolver)
+        Me.pnlCabecera.Controls.Add(Me.ctlAudio)
         Me.pnlCabecera.Controls.Add(Me.lblCabecera)
         Me.pnlCabecera.Dock = System.Windows.Forms.DockStyle.Top
         Me.pnlCabecera.Location = New System.Drawing.Point(0, 0)
@@ -117,6 +119,14 @@ Partial Class ctlCasos
         Me.btnVolver.TabIndex = 1
         Me.btnVolver.Text = "< Volver"
         Me.btnVolver.UseVisualStyleBackColor = False
+        '
+        'ctlAudio
+        '
+        Me.ctlAudio.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ctlAudio.Location = New System.Drawing.Point(850, 13)
+        Me.ctlAudio.Name = "ctlAudio"
+        Me.ctlAudio.Size = New System.Drawing.Size(34, 30)
+        Me.ctlAudio.TabIndex = 2
         '
         'lblCabecera
         '
@@ -155,8 +165,9 @@ Partial Class ctlCasos
     Friend WithEvents splCasos As System.Windows.Forms.SplitContainer
     Friend WithEvents lstCasos As System.Windows.Forms.ListBox
     Friend WithEvents pnlCabecera As PanelDobleBuffer
-    Friend WithEvents btnVolver As System.Windows.Forms.Button
+    Friend WithEvents btnVolver As BotonAnimado
+    Friend WithEvents ctlAudio As ControlAudio
     Friend WithEvents lblCabecera As System.Windows.Forms.Label
-    Friend WithEvents pnlScroll As PanelDobleBuffer
+    Friend WithEvents pnlScroll As PanelScrollAnimado
 
 End Class

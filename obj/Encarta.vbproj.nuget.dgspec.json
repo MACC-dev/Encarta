@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "\\\\Mac\\Home\\Downloads\\Encarta\\Encarta\\Encarta.vbproj": {}
+    "C:\\Users\\manue\\Documents\\Encarta\\Encarta.vbproj": {}
   },
   "projects": {
-    "\\\\Mac\\Home\\Downloads\\Encarta\\Encarta\\Encarta.vbproj": {
+    "C:\\Users\\manue\\Documents\\Encarta\\Encarta.vbproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "\\\\Mac\\Home\\Downloads\\Encarta\\Encarta\\Encarta.vbproj",
+        "projectUniqueName": "C:\\Users\\manue\\Documents\\Encarta\\Encarta.vbproj",
         "projectName": "Encarta",
-        "projectPath": "\\\\Mac\\Home\\Downloads\\Encarta\\Encarta\\Encarta.vbproj",
-        "packagesPath": "C:\\Users\\manu\\.nuget\\packages\\",
-        "outputPath": "\\\\Mac\\Home\\Downloads\\Encarta\\Encarta\\obj\\",
+        "projectPath": "C:\\Users\\manue\\Documents\\Encarta\\Encarta.vbproj",
+        "packagesPath": "C:\\Users\\manue\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\manue\\Documents\\Encarta\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\manu\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\manue\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -47,6 +47,16 @@
         "net10.0-windows": {
           "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
+          "dependencies": {
+            "Microsoft.Web.WebView2": {
+              "target": "Package",
+              "version": "[1.0.3485.44, )"
+            },
+            "NAudio": {
+              "target": "Package",
+              "version": "[2.2.1, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

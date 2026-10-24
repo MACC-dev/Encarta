@@ -1,4 +1,4 @@
-Friend Module DatosEncarta
+﻿Friend Module DatosEncarta
     ' ------------------------------------------------------------------
     ' CONTENIDO DE EJEMPLO. Editable: solo reemplazar los textos.
     ' Cada caso sigue la estructura: Quien / Como / Cuando / Donde /
@@ -29,6 +29,7 @@ Friend Module DatosEncarta
             Impacto:="El caso paralizó la justicia colombiana y se convirtió en símbolo nacional de la impunidad. Obligó a discutir la separación de poderes y el uso de la fuerza estatal, y cada aniversario reaviva los reclamos de verdad por los desaparecidos.",
             Veredicto:="Hasta la fecha no ha habido condenas por las desapariciones y la magnitud de la violencia. El caso sigue abierto y las víctimas exigen la identificación de todos los desaparecidos y la verdad sobre quiénes ordenaron la retoma.",
             imagenAlias:="palacio-de-justicia",
+            estado:=EstadoCaso.Abierto,
             creditoImagen:="Palacio de Justicia de Colombia, Bogotá. Foto: Wikimedia Commons (CC BY-SA 4.0)"))
 
         lista.Add(CrearCaso(
@@ -47,6 +48,7 @@ Friend Module DatosEncarta
             Impacto:="El magnicidio marcó el final de la República Liberal, dio paso a décadas de violencia política y sigue siendo el mayor enigma histórico judicial del país. Cambió la percepción de la democracia y dejó un vacío de liderazgo imposible de llenar.",
             Veredicto:="No existe sentencia porque el ejecutor murió linchado y no se estableció judicialmente la autoría intelectual. Se han señalado conspiraciones, pero ninguna llegó a los estrados: el caso permanece jurídicamente inconcluso.",
             imagenAlias:="gaitan",
+            estado:=EstadoCaso.SinResolver,
             creditoImagen:="Retrato de Jorge Eliécer Gaitán. Wikimedia Commons (dominio público)"))
 
         lista.Add(CrearCaso(
@@ -65,6 +67,7 @@ Friend Module DatosEncarta
             Impacto:="El magnicidio consolidó la política de extradición y la confrontación abierta del Estado contra el narcotráfico. También evidenció los límites de la justicia frente a quienes financiaban el crimen desde el poder, marcando la agenda de seguridad del país.",
             Veredicto:="Varios sicarios e intermediarios fueron condenados, entre ellos el exsenador Vicente Guerrero Mejía. La supuesta autoría intelectual de la orden no fue judicializada y el caso es citado como ejemplo de justicia parcial.",
             imagenAlias:="galan",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="Luis Carlos Galán. Foto: Iván Marulanda / Wikimedia Commons, CC BY 2.0."))
 
         lista.Add(CrearCaso(
@@ -83,6 +86,7 @@ Friend Module DatosEncarta
             Impacto:="La masacre marcó la historia laboral latinoamericana y fue inmortalizada por Gabriel García Márquez en 'Cien años de soledad'. Inspiró reformas laborales y reivindicaciones sindicales, aunque el esclarecimiento de los hechos siguió pendiente y la memoria reclama justicia.",
             Veredicto:="Ningún militar ni directivo fue condenado. El caso quedó en el archivo de la impunidad y solo ha sido reabierto mediante iniciativas de memoria histórica y exhumaciones, sin responsables penales a la fecha.",
             imagenAlias:="bananeras",
+            estado:=EstadoCaso.Archivado,
             creditoImagen:="Fotografía histórica de la masacre de las bananeras (1928). Wikimedia Commons, dominio público."))
 
         lista.Add(CrearCaso(
@@ -101,6 +105,7 @@ Friend Module DatosEncarta
             Impacto:="La lucha de la familia visibilizó la desaparición forzada de menores y la explotación infantil en Colombia, impulsando pedidos de organismos internacionales y recordando que la desaparición no solo afecta a adultos por motivos políticos.",
             Veredicto:="No hay condenas y el caso permanece abierto. La ONU lo cita como ejemplo de las dificultades de las víctimas para acceder a la verdad y la justicia.",
             imagenAlias:="ganieves",
+            estado:=EstadoCaso.Abierto,
             creditoImagen:="Mapa de Puente Aranda, Bogotá. Louise Wolff / Wikimedia Commons, dominio público."))
 
         lista.Add(CrearCaso(
@@ -119,6 +124,7 @@ Friend Module DatosEncarta
             Impacto:="El caso se volvió un fenómeno mediático nacional: la discusión entre la tesis de homicidio y la de accidente dividió a la opinión pública y puso en duda el manejo de la prueba en el proceso penal colombiano.",
             Veredicto:="Laura Moreno y Carlos Cárdenas fueron absueltos por el tribunal. La familia de Colmenares sigue reclamando la reapertura o revisión del expediente, que permanece judicialmente cerrado en su parte penal.",
             imagenAlias:="colmenares",
+            estado:=EstadoCaso.Archivado,
             creditoImagen:="Canal del Virrey y placa en memoria de Luis Andrés Colmenares. Foto: Felipe Restrepo Acosta / Wikimedia Commons, CC BY-SA 4.0."))
 
         lista.Add(CrearCaso(
@@ -137,6 +143,7 @@ Friend Module DatosEncarta
             Impacto:="El caso impulsó discusiones sobre la protección de la niñez, la persecución de los delitos contra menores y la necesidad de perfiles criminales en la policía. También dejó la advertencia sobre los vacíos de información de desapariciones infantiles.",
             Veredicto:="Garavito fue condenado y permaneció preso hasta su muerte en 2023. El Estado mantuvo la investigación durante años para tratar de vincular otros casos no confesados, aunque buena parte de las víctimas adicionales quedaron sin plena identificación.",
             imagenAlias:="garavito",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="Mapa de relieve de Colombia. Milenioscuro y Alexrk2 / Wikimedia Commons, CC BY-SA 3.0."))
 
         lista.Add(CrearCaso(
@@ -154,6 +161,7 @@ Friend Module DatosEncarta
             Impacto:="El caso conmocionó a Colombia y abrió debates sobre los agresores conocidos, el maltrato contra la infancia y la necesidad de endurecer las penas por delitos contra menores. El nombre de la víctima se convirtió en símbolo de lucha contra la violencia infantil.",
             Veredicto:="Rafael Uribe Noguera fue condenado y su sentencia fue confirmada en instancias superiores. El caso cerró con una decisión judicial firme, aunque dejó profundas preguntas sobre la prevención de estos delitos.",
             imagenAlias:="yuliana",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="Plaza de Usaquén, Bogotá. Foto: Felipe Restrepo Acosta / Wikimedia Commons, CC BY-SA 4.0."))
 
         lista.Add(CrearCaso(
@@ -171,6 +179,7 @@ Friend Module DatosEncarta
             Impacto:="El caso Michelle Simanca se convirtió en emblema de los feminicidios en Colombia y de las fallas en la respuesta estatal frente a las denuncias de violencia de género. Su nombre fue usado en jornadas de sensibilización y pedidos de reforma a las rutas de atención.",
             Veredicto:="La expareja fue capturada y procesada por feminicidio agravado. La causa avanzó con condena en contra del acusado, y el caso quedó como referencia en la lucha contra la violencia hacia la mujer.",
             imagenAlias:="michelle",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="Puerto Mocho, Barranquilla. Foto: Jair Varela / Wikimedia Commons, CC BY-SA 2.0."))
 
         lista.Add(CrearCaso(
@@ -189,7 +198,28 @@ Friend Module DatosEncarta
             Impacto:="El caso llevó a endurecer las penas para el delito de violencia con agentes químicos y a crear rutas de atención a las víctimas. Natalia Ponce de León se volvió un símbolo de resiliencia y promovió la ley que lleva su nombre.",
             Veredicto:="Jonathan Vega fue condenado por el delito de violencia con agentes químicos. Natalia sobrevivió y la sentencia se convirtió en referente del endurecimiento penal para estos ataques.",
             imagenAlias:="natalia",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="Natalia Ponce de León en un evento del Departamento de Estado de EE. UU. Foto: U.S. Department of State, dominio público."))
+
+        lista.Add(CrearCaso(
+            Titulo:="Asesinato de Andrés Escobar",
+            Quien:="Andrés Escobar Saldarriaga, defensa de la selección Colombia, fue asesinado a tiros; el autor material fue Humberto Muñoz Castro.",
+            Como:="El futbolista fue atacado a la salida de una discoteca en Medellín, pocos días después de la eliminación de Colombia del Mundial de Estados Unidos 1994.",
+            Cuando:="El homicidio ocurrió el 2 de julio de 1994, diez días después del autogol frente a Estados Unidos.",
+            Donde:="Medellín, Antioquia, en inmediaciones de un establecimiento nocturno.",
+            Resumen:="Andrés Escobar era uno de los defensas más reconocidos del fútbol colombiano. Su autogol en el partido contra Estados Unidos quedó ligado a la eliminación del equipo en el Mundial de 1994 y lo puso en el centro de la polémica. Pocos días después fue abordado y asesinado a tiros en Medellín. El crimen conmocionó al país y dejó al descubierto la violencia y las apuestas que rodeaban al fútbol de la época.",
+            LineaTiempo:=New List(Of EventoLineaTiempo)() From {
+                New EventoLineaTiempo() With {.Fecha = "13/03/1967", .Descripcion = "Nace Andrés Escobar en Medellín."},
+                New EventoLineaTiempo() With {.Fecha = "22/06/1994", .Descripcion = "Su autogol queda ligado a la eliminación de Colombia en el Mundial."},
+                New EventoLineaTiempo() With {.Fecha = "2/07/1994", .Descripcion = "Es asesinado a tiros en Medellín."},
+                New EventoLineaTiempo() With {.Fecha = "1995", .Descripcion = "Humberto Muñoz Castro es condenado por el homicidio."},
+                New EventoLineaTiempo() With {.Fecha = "2005", .Descripcion = "El condenado queda en libertad por buena conducta."}
+            },
+            Impacto:="El asesinato de Andrés Escobar se convirtió en símbolo de la violencia que rodeó al fútbol colombiano en los años noventa. Impulsó debates sobre las apuestas, las amenazas a deportistas y la relación entre el crimen organizado y el deporte, y su memoria sigue presente en homenajes y en la cultura futbolística del país.",
+            Veredicto:="Humberto Muñoz Castro fue capturado, procesado y condenado a 43 años de prisión por el homicidio. Fue liberado en 2005 tras cumplir alrededor de once años de la pena, y el caso quedó como uno de los episodios más recordados de la historia del fútbol colombiano.",
+            imagenAlias:="andres-escobar",
+            estado:=EstadoCaso.Condena,
+            creditoImagen:="Estadio Atanasio Girardot, Medellín. Foto: Oo. Denis .oO / Wikimedia Commons, CC BY 4.0."))
 
         Return lista
     End Function
@@ -212,6 +242,7 @@ Friend Module DatosEncarta
             Impacto:="Se considera el primer caso mediático de la historia criminal y ayudó a fundar la criminología moderna y la idea del perfilador. Reconfiguró el debate periodístico sobre el crimen y la pobreza en las grandes ciudades.",
             Veredicto:="Nadie fue acusado ni condenado. Las recientes pruebas de ADN sugieren al barbero Aaron Kosminski, pero la conclusión no es unánime y el caso sigue abierto en la memoria popular.",
             imagenAlias:="jack-destripador",
+            estado:=EstadoCaso.SinResolver,
             creditoImagen:="Mapa de Whitechapel (1894) y ubicación de los crímenes. Wikimedia Commons (dominio público)"))
 
         lista.Add(CrearCaso(
@@ -230,6 +261,7 @@ Friend Module DatosEncarta
             Impacto:="Su caso definió la leyenda del asesino en serie en la cultura popular estadounidense y dejó una huella en la policía y la criptografía. Las cartas impulsaron la cooperación entre departamentos y dieron origen a múltiples películas.",
             Veredicto:="No hay condena: el expediente sigue abierto en varios condados y la identidad oficial del asesino no se ha confirmado, pese a investigaciones genéticas y reportajes recientes.",
             imagenAlias:="zodiaco",
+            estado:=EstadoCaso.SinResolver,
             creditoImagen:="Cartel policial de San Francisco (1969). Wikimedia Commons (dominio público)"))
 
         lista.Add(CrearCaso(
@@ -248,6 +280,7 @@ Friend Module DatosEncarta
             Impacto:="El caso cambió la seguridad aerocomercial: detección de pasajeros, revisión de equipaje y protocolos de respuesta a secuestros aéreos en EE. UU. También se volvió mito cultural estadounidense.",
             Veredicto:="Sin detenidos ni condenados. La investigación federal se dio por cerrada en 2016 por falta de avances, aunque el misterio de la identidad y su supervivencia sigue abierto.",
             imagenAlias:="db-cooper",
+            estado:=EstadoCaso.SinResolver,
             creditoImagen:="Retrato compuesto del FBI (dominio público, gobierno de EE. UU.)"))
 
         lista.Add(CrearCaso(
@@ -266,6 +299,7 @@ Friend Module DatosEncarta
             Impacto:="El caso transformó la cobertura mediática de crímenes infantiles y llevó a cuestionar la contaminación de escenas del crimen. Además, fue pionero en usar los concursos de belleza como ventana a un debate social en EE. UU.",
             Veredicto:="No hay imputados ni condenados. La persona del ADN no ha sido identificada y el caso permanece oficialmente sin resolver en el archivo de Boulder.",
             imagenAlias:="ramsey",
+            estado:=EstadoCaso.SinResolver,
             creditoImagen:="Flatirons de Boulder, Colorado. Foto: Jesse Varner / Wikimedia Commons, CC BY-SA 2.5."))
 
         lista.Add(CrearCaso(
@@ -284,6 +318,7 @@ Friend Module DatosEncarta
             Impacto:="El caso se convirtió en el de mayor cobertura internacional de su década y movilizó la cooperación policial europea. Influyó en protocolos de seguridad en complejos turísticos y en el tratamiento mediático de las desapariciones infantiles.",
             Veredicto:="Sin condenas ni cargo formal. La investigación sigue abierta, los padres mantienen viva la esperanza y el caso representa el paradigma de la desaparición infantil no resuelta.",
             imagenAlias:="mccann",
+            estado:=EstadoCaso.Abierto,
             creditoImagen:="Ocean Club, Praia da Luz, Portugal. Foto: Koshelyev / Wikimedia Commons, CC BY-SA 3.0."))
 
         lista.Add(CrearCaso(
@@ -302,6 +337,7 @@ Friend Module DatosEncarta
             Impacto:="El caso demostró la capacidad de la genealogía genética para resolver crímenes fríos y cambió el paradigma de las investigaciones de casos no resueltos en Estados Unidos.",
             Veredicto:="DeAngelo fue condenado y sentenciado a cadena perpetua sin posibilidad de libertad condicional, cerrando judicialmente la mayoría de los cargos por los crímenes conocidos.",
             imagenAlias:="golden-state",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="Sacramento, California. Foto: Quintin Soloviev / Wikimedia Commons, CC BY 4.0."))
 
         lista.Add(CrearCaso(
@@ -320,6 +356,7 @@ Friend Module DatosEncarta
             Impacto:="El caso reavivó el debate sobre la atención a víctimas de violencia sexual y de trabajadoras sexuales, además de exponer los límites de las investigaciones que tardaron años en avanzar.",
             Veredicto:="Rex Heuermann fue detenido y acusado formalmente por varios de los homicidios. El proceso judicial sigue en curso a la fecha de esta edición.",
             imagenAlias:="gilgo",
+            estado:=EstadoCaso.Abierto,
             creditoImagen:="Gilgo Beach, Long Island. Foto: Sebastien Rigault / Wikimedia Commons, CC BY-SA 2.0."))
 
         lista.Add(CrearCaso(
@@ -338,6 +375,7 @@ Friend Module DatosEncarta
             Impacto:="El caso expuso el fenómeno de los crímenes 'virales' en redes sociales, la violencia en relaciones de pareja y la necesidad de mejorar las respuestas ante denuncias de desaparición. También impulsó reformas y mayor conciencia pública sobre la violencia doméstica.",
             Veredicto:="La autopsia determinó que la muerte de Gabby fue homicidio. Brian Laundrie fue hallado sin vida y su fallecimiento impidió un juicio; el caso cerró sin acusaciones penales formales contra él.",
             imagenAlias:="petito",
+            estado:=EstadoCaso.SinResolver,
             creditoImagen:="Gran Teton, Wyoming. Foto: Jon Sullivan / Wikimedia Commons, dominio público."))
 
         lista.Add(CrearCaso(
@@ -356,6 +394,7 @@ Friend Module DatosEncarta
             Impacto:="El caso se convirtió en uno de los más seguidos del 'true crime' en internet, con miles de especulaciones. Expuso los nuevos desafíos de las pequeñas comunidades frente a crímenes que capturan la atención mundial.",
             Veredicto:="Richard Allen fue declarado culpable y sentenciado por los homicidios en 2025, cerrando uno de los casos más esperados de la década en Estados Unidos.",
             imagenAlias:="delphi",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="Puente de piedra en Delphi, Indiana. Foto: Adam Moss / Wikimedia Commons, CC BY-SA 2.0."))
 
         lista.Add(CrearCaso(
@@ -374,7 +413,28 @@ Friend Module DatosEncarta
             Impacto:="El caso expuso las fallas del sistema penal: Garrido era un liberado condicional bajo supervisión. Impulsó reformas al programa de liberados y el estudio de los 'crímenes sin detección' que ocurren en aparente normalidad.",
             Veredicto:="Phillip Garrido fue condenado a cadena perpetua y Nancy Garrido recibió una condena de prisión. Jaycee Dugard publicó su historia y creó una fundación para víctimas de secuestro.",
             imagenAlias:="dugard",
+            estado:=EstadoCaso.Condena,
             creditoImagen:="South Lake Tahoe, California. Foto: Mark Miller / Wikimedia Commons, CC BY-SA 3.0."))
+
+        lista.Add(CrearCaso(
+            Titulo:="Los crímenes de Jeffrey Dahmer",
+            Quien:="Jeffrey Lionel Dahmer, nacido en Milwaukee en 1960, fue responsable confeso de una serie de homicidios en Estados Unidos.",
+            Como:="Atraía a sus víctimas, en su mayoría hombres jóvenes, con ofertas de dinero o compañía; las drogaba y las atacaba en su vivienda.",
+            Cuando:="Los crímenes se cometieron entre 1978 y 1991; fue detenido el 22 de julio de 1991.",
+            Donde:="Milwaukee, Wisconsin; el primer homicidio ocurrió en Ohio, en 1978.",
+            Resumen:="Dahmer confesó el asesinato de 17 personas, en su mayoría hombres jóvenes, varios de ellos negros, asiáticos y latinos. La investigación reveló que había actuado durante más de una década y que varias oportunidades de detenerlo fueron desaprovechadas. El caso estalló en 1991, cuando una de las personas que había llevado a su vivienda logró escapar y alertó a la policía; en el lugar se hallaron restos y pruebas de los crímenes. El juicio se convirtió en uno de los más seguidos de la época.",
+            LineaTiempo:=New List(Of EventoLineaTiempo)() From {
+                New EventoLineaTiempo() With {.Fecha = "1978", .Descripcion = "Primer homicidio, en Ohio."},
+                New EventoLineaTiempo() With {.Fecha = "1987-1991", .Descripcion = "Serie de crímenes en Milwaukee."},
+                New EventoLineaTiempo() With {.Fecha = "22/07/1991", .Descripcion = "Detención tras la huida de una víctima."},
+                New EventoLineaTiempo() With {.Fecha = "1992", .Descripcion = "Condena por 15 homicidios en Wisconsin y cadena perpetua."},
+                New EventoLineaTiempo() With {.Fecha = "28/11/1994", .Descripcion = "Es asesinado por otro recluso en prisión."}
+            },
+            Impacto:="El caso expuso fallas graves de la policía y de los servicios sociales: un adolescente de 14 años que había escapado fue devuelto a Dahmer por agentes que no atendieron sus denuncias. También puso sobre la mesa el racismo, la homofobia y la indiferencia ante la desaparición de personas marginadas. El caso provocó protestas, revisión de actuaciones policiales y un debate sobre la protección de las víctimas.",
+            Veredicto:="Dahmer fue declarado culpable de 15 homicidios en Wisconsin en 1992 y condenado a cadena perpetua; posteriormente recibió una condena adicional por el homicidio de 1978 en Ohio. Fue asesinado por otro recluso en la Institución Correccional de Columbia, en Portage, Wisconsin, en 1994.",
+            imagenAlias:="dahmer",
+            estado:=EstadoCaso.Condena,
+            creditoImagen:="Vista de Milwaukee, Wisconsin. Foto: Isaac Rowlett / Bfkenney, Wikimedia Commons, CC BY-SA 4.0."))
 
         Return lista
     End Function
@@ -384,7 +444,8 @@ Friend Module DatosEncarta
                                donde As String, resumen As String, impacto As String, veredicto As String,
                                lineaTiempo As List(Of EventoLineaTiempo),
                                Optional imagenAlias As String = Nothing,
-                               Optional creditoImagen As String = Nothing) As CasoEnciclopedia
+                               Optional creditoImagen As String = Nothing,
+                               Optional estado As EstadoCaso = EstadoCaso.SinResolver) As CasoEnciclopedia
         Dim caso As New CasoEnciclopedia()
         caso.Titulo = titulo
         caso.Quien = quien
@@ -397,6 +458,8 @@ Friend Module DatosEncarta
         caso.LineaTiempo = lineaTiempo
         caso.ImagenAlias = imagenAlias
         caso.CreditoImagen = creditoImagen
+        caso.Estado = estado
+        caso.Video = DatosVideos.Obtener(imagenAlias)
         Return caso
     End Function
 

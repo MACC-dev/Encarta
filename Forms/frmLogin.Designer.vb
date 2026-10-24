@@ -1,4 +1,4 @@
-<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class frmLogin
     Inherits System.Windows.Forms.Form
 
@@ -25,6 +25,7 @@ Partial Class frmLogin
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(frmLogin))
         pnlFondo = New PanelFondoAnimado()
         pnlLogin = New Panel()
+        ctlAudio = New ControlAudio()
         tblCentro = New TableLayoutPanel()
         pnlFormulario = New Panel()
         tblForm = New TableLayoutPanel()
@@ -39,7 +40,8 @@ Partial Class frmLogin
         picContrasena = New PictureBox()
         txtContrasena = New TextBox()
         lblError = New Label()
-        btnIngresar = New Button()
+        btnIngresar = New BotonAnimado()
+        _pnlAcento = New Panel()
         pnlFondo.SuspendLayout()
         pnlLogin.SuspendLayout()
         tblCentro.SuspendLayout()
@@ -61,16 +63,32 @@ Partial Class frmLogin
         pnlFondo.Name = "pnlFondo"
         pnlFondo.Size = New Size(430, 500)
         pnlFondo.TabIndex = 1
+        pnlFondo.OpacidadVelo = 25
+        pnlFondo.AnimarFondo = False
+        pnlFondo.AnimarAmbiente = True
+        pnlFondo.TamanoLogo = 64
+        pnlFondo.PosicionLogo = ContentAlignment.BottomLeft
+        pnlFondo.MarcaTexto = "ARCHIVO CRIMINAL"
         ' 
         ' pnlLogin
         ' 
         pnlLogin.BackColor = Color.FromArgb(CByte(28), CByte(28), CByte(33))
         pnlLogin.Controls.Add(tblCentro)
+        pnlLogin.Controls.Add(ctlAudio)
+        ctlAudio.BringToFront()
         pnlLogin.Dock = DockStyle.Right
         pnlLogin.Location = New Point(430, 0)
         pnlLogin.Name = "pnlLogin"
         pnlLogin.Size = New Size(354, 500)
         pnlLogin.TabIndex = 0
+        ' 
+        ' ctlAudio
+        ' 
+        ctlAudio.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        ctlAudio.Location = New Point(296, 8)
+        ctlAudio.Name = "ctlAudio"
+        ctlAudio.Size = New Size(44, 30)
+        ctlAudio.TabIndex = 10
         ' 
         ' tblCentro
         ' 
@@ -90,6 +108,8 @@ Partial Class frmLogin
         ' pnlFormulario
         ' 
         pnlFormulario.Controls.Add(tblForm)
+        pnlFormulario.Controls.Add(_pnlAcento)
+        _pnlAcento.BringToFront()
         pnlFormulario.Dock = DockStyle.Fill
         pnlFormulario.Location = New Point(3, 77)
         pnlFormulario.Name = "pnlFormulario"
@@ -123,6 +143,14 @@ Partial Class frmLogin
         tblForm.RowStyles.Add(New RowStyle(SizeType.Absolute, 48.0F))
         tblForm.Size = New Size(348, 346)
         tblForm.TabIndex = 0
+        ' 
+        ' _pnlAcento
+        ' 
+        _pnlAcento.BackColor = Color.FromArgb(CByte(193), CByte(0), CByte(40))
+        _pnlAcento.Location = New Point(134, 36)
+        _pnlAcento.Name = "_pnlAcento"
+        _pnlAcento.Size = New Size(80, 2)
+        _pnlAcento.TabIndex = 9
         ' 
         ' lblTitulo
         ' 
@@ -290,6 +318,7 @@ Partial Class frmLogin
         pnlFormulario.ResumeLayout(False)
         tblForm.ResumeLayout(False)
         tblForm.PerformLayout()
+        AddHandler Me.pnlLogin.Paint, AddressOf Me.pnlLogin_Paint
         pnlUsuario.ResumeLayout(False)
         pnlUsuario.PerformLayout()
         CType(picUsuario, ComponentModel.ISupportInitialize).EndInit()
@@ -302,6 +331,7 @@ Partial Class frmLogin
 
     Friend WithEvents pnlFondo As PanelFondoAnimado
     Friend WithEvents pnlLogin As System.Windows.Forms.Panel
+    Friend WithEvents ctlAudio As ControlAudio
     Friend WithEvents tblCentro As System.Windows.Forms.TableLayoutPanel
     Friend WithEvents pnlFormulario As System.Windows.Forms.Panel
     Friend WithEvents tblForm As System.Windows.Forms.TableLayoutPanel
@@ -316,6 +346,8 @@ Partial Class frmLogin
     Friend WithEvents picContrasena As System.Windows.Forms.PictureBox
     Friend WithEvents txtContrasena As System.Windows.Forms.TextBox
     Friend WithEvents lblError As System.Windows.Forms.Label
-    Friend WithEvents btnIngresar As System.Windows.Forms.Button
+    Friend WithEvents btnIngresar As BotonAnimado
+    Friend WithEvents _pnlAcento As System.Windows.Forms.Panel
 
 End Class
+
