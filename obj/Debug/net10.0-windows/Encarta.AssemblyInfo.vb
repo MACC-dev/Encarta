@@ -15,7 +15,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("Encarta"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+149c7ccbaf19e56f70592f5b6ee01f3c66e1d4b9"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5bf0c3c79fc04cd80028062e3c11ae128af4d251"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("Encarta"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("Encarta"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _

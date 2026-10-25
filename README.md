@@ -78,7 +78,7 @@ dotnet build Encarta.vbproj
 - Reproducción con **NAudio** (MIT).
 - Assets en `Resources\audio\`:
   - `grito.mp3` — *Human Scream 05*, SFXMint, CC0 1.0.
-  - `musica-suspenso.mp3` — *Garg Oilers* de iamoneabe, OpenGameArt, CC0.
+  - `musica-suspenso.mp3` — *Spooky* de **leberch**, Pixabay, Pixabay Content License.
 
 ## Video
 
